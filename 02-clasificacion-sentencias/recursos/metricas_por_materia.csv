@@ -1,0 +1,15 @@
+Código,Materia,Soporte,Precisión,Exhaustividad,F1
+1,Procedimiento penal,402,0.81124,0.89801,0.85242
+2,Derechos civiles,237,0.73423,0.68776,0.71024
+3,Primera Enmienda,91,0.80612,0.86813,0.83598
+4,Debido proceso,58,0.67442,0.50000,0.57426
+5,Privacidad,28,0.66667,0.35714,0.46512
+6,Abogacía,23,0.83333,0.65217,0.73171
+7,Sindicatos,26,0.60000,0.80769,0.68852
+8,Actividad económica,303,0.67576,0.73597,0.70458
+9,Poder judicial,214,0.60714,0.63551,0.62100
+10,Federalismo,85,0.66667,0.18824,0.29358
+11,Relaciones entre estados,20,0.80000,0.80000,0.80000
+12,Tributación federal,51,0.64286,0.88235,0.74380
+13,Otros,4,0.00000,0.00000,0.00000
+14,Acción privada,8,0.33333,0.25000,0.28571

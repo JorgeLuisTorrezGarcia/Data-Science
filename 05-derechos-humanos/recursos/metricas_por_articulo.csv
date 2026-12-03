@@ -1,0 +1,11 @@
+Código,Artículo,Soporte,Precisión,Exhaustividad,F1
+2,2 · Vida,56,0.75000,0.80357,0.77586
+3,3 · Prohibición de tortura,189,0.73303,0.85714,0.79024
+5,5 · Libertad y seguridad,166,0.80000,0.79518,0.79758
+6,6 · Proceso equitativo,299,0.78539,0.57525,0.66409
+8,8 · Vida privada y familiar,123,0.60484,0.60976,0.60729
+9,"9 · Pensamiento, conciencia y religión",5,0.33333,0.40000,0.36364
+10,10 · Expresión,77,0.64935,0.64935,0.64935
+11,11 · Reunión y asociación,37,0.78947,0.81081,0.80000
+14,14 · No discriminación,16,0.42857,0.37500,0.40000
+P1-1,P1-1 · Protección de la propiedad,122,0.75194,0.79508,0.77291
