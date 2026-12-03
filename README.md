@@ -5,6 +5,12 @@ Proyectos de machine learning realizados
 
 ¿Qué perderías al pasar por alto una cláusula? ¿Bastan diez párrafos para reconocer la materia de una sentencia? Cada cuaderno plantea una pregunta, entrena modelos con textos jurídicos en español o inglés y permite contrastar la respuesta con datos de prueba. Las explicaciones y los ejercicios están en español.
 
+### Guía interactiva para empezar desde cero
+
+La [guía interactiva de clasificación supervisada](00-guia-interactiva-ml/index.html) explica los conceptos y bibliotecas necesarios para estudiar los cinco proyectos. Incluye un laboratorio de TF-IDF, una matriz de confusión con umbral ajustable, un clasificador entrenable en el navegador, un glosario y una autoevaluación.
+
+Para usarla, descarga o clona este repositorio completo y abre `00-guia-interactiva-ml/index.html` en tu navegador. La guía y sus ejercicios funcionan sin instalar dependencias ni conectarse a Internet. Los enlaces a fuentes externas y la descarga inicial de datos para los notebooks requieren conexión.
+
 | Cuaderno | Qué puedes experimentar | Recursos visuales |
 | --- | --- | --- |
 | [Detección de cláusulas para revisión](01-deteccion-clausulas/clausulas_para_revision.ipynb) | Cambia el cupo de revisión y observa cuántas alertas y omisiones produce. | [Presupuesto de revisión](01-deteccion-clausulas/recursos/presupuesto_de_revision.png) · [Curva de precisión y exhaustividad](01-deteccion-clausulas/recursos/precision_exhaustividad.png) |

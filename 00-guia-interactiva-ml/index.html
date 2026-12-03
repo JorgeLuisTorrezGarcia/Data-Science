@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Una guía interactiva para aprender clasificación supervisada y comprender proyectos jurídicos de machine learning.">
+  <title>Aprender ML · Guía interactiva de clasificación</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="ml.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Ir al contenido</a>
+<aside class="sidebar" id="menu-curso" aria-label="Navegación del curso">
+  <a class="brand" href="#inicio" data-go="inicio">
+    <div class="brand-mark" aria-hidden="true">ML</div>
+    <div><strong>Aprender ML</strong><span>Guía interactiva</span></div>
+  </a>
+  <p class="side-title">Tu recorrido</p>
+  <nav class="side-nav" id="navegacion" aria-label="Lecciones"></nav>
+  <div class="side-bottom">
+    <p id="progreso-texto">Progreso · 0 lecciones completadas</p>
+    <div class="progress-track" role="progressbar" aria-label="Lecciones completadas" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" id="progreso-barra"><div class="progress-fill" id="progreso-relleno"></div></div>
+  </div>
+</aside>
+<div class="app">
+  <header class="topbar">
+    <div class="top-actions"><button class="menu-button" id="menu-boton" type="button" aria-controls="menu-curso" aria-expanded="false">Menú</button><div class="crumb">Guía de clasificación <span aria-hidden="true">/</span> <strong id="ubicacion">Inicio</strong></div></div>
+    <div class="top-actions"><span class="save-note" id="estado-guardado">Progreso en este dispositivo</span><button class="text-button" type="button" data-go="glosario">Glosario</button></div>
+  </header>
+  <main class="content" id="contenido" tabindex="-1">
+    <noscript><div class="callout warning"><strong>Activa JavaScript para usar los ejercicios y la navegación.</strong> El texto del curso también aparece a continuación.</div></noscript>
+
+    <section class="lesson" id="inicio" data-title="Inicio" data-short="Tu punto de partida">
+      <div class="hero">
+        <p class="eyebrow">Una guía para empezar desde cero</p>
+        <h1>Del texto al modelo.<br>Y del modelo a una decisión.</h1>
+        <p class="lead">Aprende a preparar datos, entrenar un clasificador y entender sus resultados. Al final podrás leer los cinco proyectos jurídicos de este repositorio con criterio propio.</p>
+        <div class="hero-actions"><button type="button" class="button primary" data-go="fundamentos">Empezar a aprender</button><button type="button" class="button secondary" data-go="proyectos">Explorar los proyectos</button></div>
+      </div>
+      <div class="section">
+        <div class="section-heading"><h2>Aprenderás haciendo</h2><p>Lee, responde y comprueba tu idea.</p></div>
+        <div class="grid three">
+          <article class="card"><span class="card-label">Comprender</span><h3>De las palabras a los datos</h3><p>Identifica ejemplos, etiquetas y variables. Descubre cómo TF-IDF convierte texto en números.</p></article>
+          <article class="card"><span class="card-label">Experimentar</span><h3>Mueve el umbral</h3><p>Observa cómo cambian los aciertos, las alertas falsas, la precisión y la exhaustividad.</p></article>
+          <article class="card"><span class="card-label">Aplicar</span><h3>Entrena y compara</h3><p>Entrena un modelo pequeño en el navegador y aprende a reproducir un flujo completo con Python.</p></article>
+        </div>
+      </div>
+      <div class="section grid two">
+        <div class="callout"><h3>Cómo usar esta guía</h3><p>Sigue el menú de arriba abajo o entra en el tema que necesites. Cada lección propone una pregunta. Intenta responder antes de descubrir la explicación.</p><p class="small">Tu avance se guarda en el navegador de este dispositivo cuando está disponible. Puedes recorrer todo el contenido sin crear una cuenta.</p></div>
+        <div class="card"><span class="card-label">Al terminar</span><h3>Deberías poder explicar…</h3><p>Qué aprende el modelo, qué datos puede consultar, cómo se evalúa y qué límites tiene una puntuación. El glosario está disponible durante todo el recorrido.</p><button class="text-button" type="button" data-go="autoevaluacion">Ver la autoevaluación</button></div>
+      </div>
+      <div class="lesson-footer" data-footer></div>
+    </section>
+
+    <section class="lesson" id="fundamentos" data-title="¿Qué aprende un modelo?" data-short="Qué aprende un modelo">
+      <header class="lesson-header"><p class="eyebrow">Fundamentos</p><h1>¿Qué aprende un modelo?</h1><p class="lead">Piensa en una colección de cláusulas revisadas. Cada ejemplo vincula un texto con una respuesta que una persona o una fuente ha registrado.</p></header>
+      <div class="flow" aria-label="Flujo de aprendizaje supervisado">
+        <div class="flow-step"><strong>Ejemplos</strong><span>Textos y respuestas conocidas.</span></div><div class="flow-connector" aria-hidden="true">›</div>
+        <div class="flow-step"><strong>Entrenamiento</strong><span>El algoritmo ajusta un modelo.</span></div><div class="flow-connector" aria-hidden="true">›</div>
+        <div class="flow-step"><strong>Predicción</strong><span>El modelo asigna una respuesta a un texto nuevo.</span></div>
+      </div>
+      <div class="section grid two">
+        <article class="card"><span class="card-label">Entrada</span><h3>Características o variables · X</h3><p>Es la información disponible para decidir. En estos proyectos, la entrada principal es texto que se transforma en números.</p></article>
+        <article class="card"><span class="card-label">Respuesta conocida</span><h3>Etiqueta u objetivo · y</h3><p>Es lo que queremos aprender a predecir. Por ejemplo, una oración anotada como «merece revisión» o «sin anotación».</p></article>
+      </div>
+      <div class="section"><h2>Aprendizaje supervisado, paso a paso</h2><p>Un <strong>algoritmo</strong> es el procedimiento que ajusta parámetros. El <strong>modelo entrenado</strong> es el resultado de ese ajuste. Durante el entrenamiento ve ejemplos de X y sus etiquetas y. Después recibe textos nuevos y produce puntuaciones o clases.</p><div class="callout"><strong>Una predicción es una propuesta basada en patrones.</strong> Su calidad depende de los datos, las etiquetas y de cómo se evalúe. En documentos jurídicos sirve para orientar una revisión humana.</div></div>
+      <div class="section question quiz" data-answer="1" data-correct="Exacto. El texto es la entrada y la anotación de revisión es la respuesta que se quiere aprender." data-wrong="Vuelve a preguntar qué dato se conoce antes de decidir y qué respuesta quieres que el modelo aprenda.">
+        <h3>Piensa antes de continuar</h3><p>Si quieres identificar cláusulas para revisión, ¿qué puede ser la etiqueta de entrenamiento?</p>
+        <div class="quiz-options"><button type="button" class="quiz-option">El tamaño del archivo donde está la cláusula.</button><button type="button" class="quiz-option">La anotación «revisar» o «sin anotación» para cada oración.</button><button type="button" class="quiz-option">La fecha en la que abriste el notebook.</button></div><div class="quiz-feedback" role="status" hidden></div>
+      </div><div class="lesson-footer" data-footer></div>
+    </section>
+
+    <section class="lesson" id="tipos" data-title="Datos, filas y etiquetas" data-short="Datos y tipos de tarea">
+      <header class="lesson-header"><p class="eyebrow">Preparar el problema</p><h1>Datos, filas y etiquetas</h1><p class="lead">Antes de elegir un algoritmo, define qué representa una fila y cuántas respuestas puede tener.</p></header>
+      <div class="table-wrap"><table><thead><tr><th>Ejemplo de entrada</th><th>Etiqueta conocida</th><th>Pregunta</th></tr></thead><tbody><tr><td>«Podemos cancelar sin aviso»</td><td>Revisar</td><td>¿Señalar esta oración?</td></tr><tr><td>Texto de una sentencia</td><td>Derechos civiles</td><td>¿Cuál es su materia principal?</td></tr><tr><td>Texto de una norma europea</td><td>Comercio; medio ambiente</td><td>¿Qué temas le corresponden?</td></tr></tbody></table></div>
+      <div class="section grid three">
+        <article class="card"><span class="pill">Dos clases</span><h3>Binaria</h3><p>Cada ejemplo recibe una de dos etiquetas. En el primer proyecto, 1 significa que existe una anotación y 0 que la lista de anotaciones está vacía.</p></article>
+        <article class="card"><span class="pill">Una entre varias</span><h3>Multiclase</h3><p>Cada texto recibe una sola categoría de un catálogo. Una sentencia se asigna a una materia y una cláusula contractual a un tema principal.</p></article>
+        <article class="card"><span class="pill">Varias a la vez</span><h3>Multietiqueta</h3><p>Un texto puede recibir cero, una o varias etiquetas. Una norma puede tratar agricultura y comercio al mismo tiempo.</p></article>
+      </div>
+      <div class="section"><h2>Qué mirar al abrir un dataset</h2><div class="details-group">
+        <details><summary>¿Qué es una fila y quién la etiquetó?</summary><div><p>Comprueba si una fila representa una oración, un párrafo, una sentencia o una norma completa. La etiqueta puede proceder de personas expertas, una base documental o una regla. Su significado determina qué puede aprenderse.</p></div></details>
+        <details><summary>¿Están equilibradas las clases?</summary><div><p>Si 95 de 100 oraciones no tienen anotación, decir siempre «sin anotación» acierta 95 veces y omite las cinco anotadas. Cuenta los ejemplos por clase antes de interpretar la exactitud.</p></div></details>
+        <details><summary>¿Qué es soporte?</summary><div><p>Es el número de ejemplos reales de una clase en el conjunto evaluado. Un resultado basado en cinco casos puede variar mucho si cambia una sola predicción.</p></div></details>
+      </div></div>
+      <div class="section question quiz" data-answer="2" data-correct="Sí. La misma norma puede tener varios dominios EuroVoc simultáneamente." data-wrong="Pregúntate si una norma puede hablar a la vez de transporte y medio ambiente.">
+        <h3>Comprueba tu intuición</h3><p>¿Qué tipo de tarea corresponde a asignar varios temas a una norma?</p><div class="quiz-options"><button type="button" class="quiz-option">Binaria, con una sola respuesta posible.</button><button type="button" class="quiz-option">Multiclase, con una sola materia por norma.</button><button type="button" class="quiz-option">Multietiqueta, con cero o más temas por norma.</button></div><div class="quiz-feedback" role="status" hidden></div>
+      </div><div class="lesson-footer" data-footer></div>
+    </section>
+
+    <section class="lesson" id="representacion" data-title="De texto a números" data-short="De texto a números">
+      <header class="lesson-header"><p class="eyebrow">Representar la información</p><h1>¿Cómo lee texto un modelo?</h1><p class="lead">Un clasificador lineal trabaja con números. Primero convertimos cada texto en una fila de una matriz y cada palabra o secuencia en una columna.</p></header>
+      <div class="grid two">
+        <article class="card"><span class="card-label">Paso 1</span><h3>Vocabulario y conteos</h3><p>Un <strong>token</strong> es una unidad de texto. Con palabras, «pago» puede ser una columna. Un bigrama como «sin aviso» conserva dos palabras consecutivas.</p></article>
+        <article class="card"><span class="card-label">Paso 2</span><h3>TF-IDF</h3><p>TF refleja la frecuencia en el documento. IDF da menos peso a términos presentes en muchos documentos. Luego cada fila puede normalizarse para comparar textos de distinta longitud.</p></article>
+      </div>
+      <div class="section lab">
+        <div class="lab-header"><div class="lab-icon" aria-hidden="true">T</div><div><h3>Explora un vocabulario pequeño</h3><p>Selecciona una palabra. Observa en cuántos textos aparece y cuánto pesa en cada documento.</p></div></div>
+        <div class="token-list" id="tokens" aria-label="Seleccionar palabra"></div>
+        <div class="metric-grid"><div class="metric"><span class="metric-label">Documentos · N</span><strong id="tf-n">4</strong></div><div class="metric"><span class="metric-label">Documentos con la palabra · df</span><strong id="tf-df">—</strong></div><div class="metric"><span class="metric-label">Peso IDF</span><strong id="tf-idf">—</strong></div><div class="metric"><span class="metric-label">Palabra seleccionada</span><strong id="tf-token">—</strong></div></div>
+        <div id="tf-barras" aria-live="polite"></div><p class="metric-explain">Las barras muestran TF-IDF normalizado por documento. Aquí TF es el conteo, IDF = log((1 + N) / (1 + df)) + 1. La normalización L2 divide los pesos de cada fila por la raíz de la suma de sus cuadrados. Son textos de práctica creados para la guía.</p>
+      </div>
+      <div class="section callout"><strong>Aprende el vocabulario solo con entrenamiento.</strong> En validación y prueba se reutiliza el mismo vocabulario y los mismos pesos IDF. Un <code>Pipeline</code> de scikit-learn ayuda a mantener esa secuencia.</div>
+      <div class="section question quiz" data-answer="0" data-correct="Correcto. La palabra que aparece en menos documentos suele recibir un IDF mayor, a igualdad de configuración." data-wrong="Observa cómo cambia df al seleccionar palabras. Un df menor aumenta el peso IDF de esta fórmula.">
+        <h3>Antes de mirar la respuesta</h3><p>Si dos palabras aparecen una vez en una misma norma, ¿cuál suele tener mayor IDF?</p><div class="quiz-options"><button type="button" class="quiz-option">La que aparece en menos normas del conjunto de entrenamiento.</button><button type="button" class="quiz-option">La que aparece en todas las normas.</button><button type="button" class="quiz-option">Siempre pesan lo mismo.</button></div><div class="quiz-feedback" role="status" hidden></div>
+      </div><div class="lesson-footer" data-footer></div>
+    </section>
+
+    <section class="lesson" id="particiones" data-title="Entrenar sin hacer trampa" data-short="Particiones y fuga">
+      <header class="lesson-header"><p class="eyebrow">Preparar y evaluar</p><h1>¿Qué puede ver el modelo?</h1><p class="lead">Para saber si aprendió patrones transferibles, reserva ejemplos que no intervengan en el ajuste.</p></header>
+      <div class="grid three"><article class="card"><span class="card-label">Entrenamiento</span><h3>Aprender</h3><p>Se ajustan el vocabulario, los parámetros y las transformaciones con estos datos.</p></article><article class="card"><span class="card-label">Validación</span><h3>Elegir</h3><p>Se comparan alternativas y se eligen hiperparámetros o umbrales. Después se fija la elección.</p></article><article class="card"><span class="card-label">Prueba</span><h3>Evaluar</h3><p>Se mide el modelo y el umbral ya elegidos en datos reservados. La prueba no guía la selección.</p></article></div>
+      <div class="section"><h2>La fuga de información</h2><p>Ocurre cuando una información que no estaría disponible en el momento real de uso influye en el entrenamiento o la selección. Puede aparecer por documentos duplicados, párrafos del mismo contrato en conjuntos distintos, una columna que revela la respuesta o por ajustar TF-IDF con todos los datos.</p><div class="callout warning"><strong>Una fecha de identificador no siempre es fecha de publicación.</strong> En MultiEURLEX se verifican los CELEX y se observa que sus años se solapan. El año del identificador describe el acto, pero por sí solo no prueba el orden real de publicación.</div></div>
+      <div class="section lab"><div class="lab-header"><div class="lab-icon" aria-hidden="true">✓</div><div><h3>Audita estas particiones</h3><p>Busca si algún documento aparece en entrenamiento y prueba. Los identificadores son ficticios.</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Entrenamiento</th><th>Validación</th><th>Prueba</th></tr></thead><tbody><tr><td>DOC-01<br>DOC-02<br>DOC-03</td><td>DOC-04<br>DOC-05</td><td>DOC-03<br>DOC-06</td></tr></tbody></table></div>
+        <button class="button secondary small" type="button" id="auditar">Comprobar solapamiento</button><p id="auditoria-resultado" class="metric-explain" role="status" hidden></p>
+      </div>
+      <div class="section"><h2>¿División aleatoria o temporal?</h2><p>Una división aleatoria y estratificada ayuda a conservar proporciones de clase en tareas de una sola etiqueta. Si el uso real será sobre documentos futuros, conviene evaluar con una separación temporal y revisar sus fechas. Si varios fragmentos provienen de un mismo contrato o caso, mantenerlos en el mismo grupo ayuda a medir generalización a documentos nuevos.</p><p>La <strong>validación cruzada</strong> repite el ajuste con varias divisiones de los datos disponibles para desarrollo. Ayuda a estudiar cuánto cambia una métrica según la división. El conjunto de prueba final sigue reservado. Con datos temporales o agrupados, las divisiones deben respetar el tiempo o los grupos.</p></div>
+      <div class="section question quiz" data-answer="1" data-correct="Exacto. Ajustar TF-IDF con toda la colección permite que información de prueba influya en la representación." data-wrong="Piensa si el vocabulario y sus frecuencias ya contienen información sobre los documentos reservados.">
+        <h3>Una decisión de preparación</h3><p>¿Qué operación introduciría fuga en la representación?</p><div class="quiz-options"><button type="button" class="quiz-option">Ajustar TF-IDF con entrenamiento y transformar prueba.</button><button type="button" class="quiz-option">Ajustar TF-IDF usando entrenamiento, validación y prueba juntos.</button><button type="button" class="quiz-option">Elegir el umbral con validación.</button></div><div class="quiz-feedback" role="status" hidden></div>
+      </div><div class="lesson-footer" data-footer></div>
+    </section>
+
+    <section class="lesson" id="algoritmos" data-title="Cómo decide un clasificador" data-short="Algoritmos y umbral">
+      <header class="lesson-header"><p class="eyebrow">Elegir un modelo</p><h1>¿Cómo decide un clasificador?</h1><p class="lead">Distintos algoritmos aprenden relaciones diferentes entre las características y las etiquetas. Selecciona uno para ver qué hace.</p></header>
+      <div class="lab"><div class="tabs" id="algoritmos-tabs" aria-label="Elegir algoritmo"></div><div class="interactive-panel" id="algoritmo-detalle" aria-live="polite"></div></div>
+      <div class="section grid two"><article class="card"><span class="card-label">Ajuste del modelo</span><h3>Parámetros</h3><p>Son valores aprendidos a partir de los ejemplos, como los pesos de una regresión logística. <code>fit</code> realiza el ajuste.</p></article><article class="card"><span class="card-label">Decisión previa</span><h3>Hiperparámetros</h3><p>Son opciones del procedimiento, como la intensidad de regularización o el tamaño máximo del vocabulario. Se eligen usando validación.</p></article></div>
+      <div class="section"><h2>De puntuación a decisión</h2><p>Para una clase positiva, un modelo puede producir una puntuación. Una regla común predice positivo cuando la puntuación es mayor o igual que un <strong>umbral</strong>. Si lo bajas, normalmente aparecen más alertas y puedes recuperar más positivos. Si lo subes, seleccionas menos.</p><div class="callout"><strong>Puntuación y probabilidad.</strong> Una SVM lineal produce una distancia o puntuación de decisión. La salida de una regresión logística puede interpretarse como probabilidad bajo el modelo, pero necesita evaluación de calibración antes de tratarla como riesgo fiable.</div></div>
+      <div class="section"><h2>Una clase contra el resto</h2><p><strong>One-vs-Rest</strong> entrena un clasificador binario por categoría. En multietiqueta, cada uno decide si su etiqueta está presente. Así pueden activarse varias a la vez. En multiclase se elige una sola categoría entre las puntuaciones.</p><p>La optimización por descenso de gradiente estocástico (<strong>SGD</strong>) es una forma de ajustar modelos. Según la función de pérdida elegida, puede entrenar una regresión logística o una SVM lineal.</p></div>
+      <div class="section question quiz" data-answer="2" data-correct="Así es. Reducir el umbral suele aumentar las alertas y la exhaustividad, aunque también puede aumentar las falsas alertas." data-wrong="Imagina que ahora una puntuación de 0,35 también supera el corte. ¿Cuántas alertas se generan?">
+        <h3>Predice el efecto</h3><p>¿Qué suele pasar al reducir el umbral para enviar cláusulas a revisión?</p><div class="quiz-options"><button type="button" class="quiz-option">Siempre mejora tanto la precisión como la exhaustividad.</button><button type="button" class="quiz-option">El modelo vuelve a entrenarse automáticamente.</button><button type="button" class="quiz-option">Se generan más alertas y pueden recuperarse más positivos.</button></div><div class="quiz-feedback" role="status" hidden></div>
+      </div><div class="lesson-footer" data-footer></div>
+    </section>
+
+    <section class="lesson" id="metricas" data-title="Leer los resultados" data-short="Métricas y umbral">
+      <header class="lesson-header"><p class="eyebrow">Evaluación binaria</p><h1>¿Qué cuenta cada métrica?</h1><p class="lead">Moverás el umbral sobre 12 ejemplos ficticios con una anotación conocida y una puntuación fija. Cada cambio recalcula la matriz y las métricas.</p></header>
+      <div class="lab"><div class="lab-header"><div class="lab-icon" aria-hidden="true">%</div><div><h3>Laboratorio de umbral</h3><p>Positivo significa «revisar». Compara una decisión con su anotación.</p></div></div>
+        <label for="umbral">Umbral de alerta · <strong id="umbral-valor">0,50</strong></label><input id="umbral" type="range" min="0" max="1" value=".5" step=".05">
+        <div class="matrix" aria-label="Matriz de confusión"><div class="matrix-cell"><strong id="vp">0</strong><span>VP · anotada y alertada</span></div><div class="matrix-cell error"><strong id="fp">0</strong><span>FP · sin anotación y alertada</span></div><div class="matrix-cell error"><strong id="fn">0</strong><span>FN · anotada y omitida</span></div><div class="matrix-cell"><strong id="vn">0</strong><span>VN · sin anotación y sin alerta</span></div></div>
+        <div class="metric-grid" aria-live="polite"><div class="metric"><span class="metric-label">Exactitud</span><strong id="m-exactitud">—</strong><small>Aciertos / total</small></div><div class="metric"><span class="metric-label">Precisión</span><strong id="m-precision">—</strong><small>VP / alertas</small></div><div class="metric"><span class="metric-label">Exhaustividad</span><strong id="m-recall">—</strong><small>VP / positivos reales</small></div><div class="metric"><span class="metric-label">F1</span><strong id="m-f1">—</strong><small>Media armónica</small></div></div>
+        <p class="metric-explain" id="metricas-explicacion" aria-live="polite"></p>
+        <details><summary>Ver los 12 ejemplos</summary><div class="table-wrap"><table><thead><tr><th>Ejemplo</th><th>Anotación real</th><th>Puntuación</th><th>Decisión</th></tr></thead><tbody id="tabla-umbrales"></tbody></table></div></details>
+      </div>
+      <div class="section"><h2>Cuatro fórmulas para cuatro preguntas</h2><div class="table-wrap"><table><thead><tr><th>Métrica</th><th>Fórmula</th><th>Pregunta</th></tr></thead><tbody><tr><td>Exactitud</td><td>(VP + VN) / total</td><td>¿Qué proporción de decisiones fue correcta?</td></tr><tr><td>Precisión</td><td>VP / (VP + FP)</td><td>De lo alertado, ¿cuánto tenía anotación?</td></tr><tr><td>Exhaustividad o recall</td><td>VP / (VP + FN)</td><td>De lo anotado, ¿cuánto encontramos?</td></tr><tr><td>F1</td><td>2 × VP / (2 × VP + FP + FN)</td><td>¿Cómo se equilibran precisión y recall?</td></tr></tbody></table></div><p class="small muted">F1 equivale a la media armónica de precisión y recall cuando ambas están definidas y su suma es mayor que cero. Cuando un denominador es cero, esa razón aparece como «—». En los notebooks se usa <code>zero_division=0</code> para que scikit-learn devuelva 0 en esas situaciones.</p></div>
+      <div class="section"><h2>Una curva recorre muchos umbrales</h2><p>La curva <strong>precisión–exhaustividad</strong> muestra el intercambio entre ambas al cambiar el corte. La <strong>precisión media (AP)</strong> resume la curva por escalones. El área trapezoidal PR es otra forma de resumirla y puede dar un valor distinto. Una curva ROC compara tasa de verdaderos positivos con tasa de falsos positivos. La curva PR ayuda especialmente a examinar alertas cuando la clase positiva es poco frecuente.</p></div>
+      <div class="section question quiz" data-answer="1" data-correct="Correcto. Una omisión es un positivo real que el modelo no señaló: un falso negativo." data-wrong="Identifica primero qué dice la anotación real y después si el sistema envió o no una alerta.">
+        <h3>Identifica el error</h3><p>Una cláusula anotada para revisión no recibe alerta. ¿Qué es?</p><div class="quiz-options"><button type="button" class="quiz-option">Un falso positivo.</button><button type="button" class="quiz-option">Un falso negativo.</button><button type="button" class="quiz-option">Un verdadero negativo.</button></div><div class="quiz-feedback" role="status" hidden></div>
+      </div><div class="lesson-footer" data-footer></div>
+    </section>
+    <section class="lesson" id="multietiqueta" data-title="Varias clases y etiquetas" data-short="Micro, macro y top-k">
+      <header class="lesson-header"><p class="eyebrow">Evaluación multiclase y multietiqueta</p><h1>¿Cómo resumir varias etiquetas?</h1><p class="lead">Una media global puede ocultar que el sistema funciona bien en una clase frecuente y mal en una clase rara. Mira las métricas por etiqueta y su soporte.</p></header>
+      <div class="grid two"><article class="card"><span class="card-label">Micro</span><h3>Reúne todas las decisiones</h3><p>Suma VP, FP y FN de todas las etiquetas y calcula una sola métrica. Las etiquetas frecuentes suelen tener más influencia.</p></article><article class="card"><span class="card-label">Macro</span><h3>Da igual peso a cada etiqueta</h3><p>Calcula la métrica por etiqueta y promedia los resultados. El rendimiento de una etiqueta poco frecuente cuenta tanto como el de una frecuente.</p></article></div>
+      <div class="section lab"><div class="lab-header"><div class="lab-icon" aria-hidden="true">Σ</div><div><h3>Compara dos estrategias</h3><p>Cuatro normas ficticias pueden tener A · comercio, B · medio ambiente y C · agricultura a la vez. Las métricas se calculan a partir de las etiquetas mostradas.</p></div></div>
+        <div class="tabs" id="multi-tabs"><button type="button" class="tab" data-multi="modelo" aria-pressed="true">Modelo de ejemplo</button><button type="button" class="tab" data-multi="siempre" aria-pressed="false">Sugerir siempre A</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Norma</th><th>Temas reales</th><th>Temas sugeridos</th></tr></thead><tbody id="multi-ejemplos"></tbody></table></div>
+        <div class="metric-grid"><div class="metric"><span class="metric-label">VP sumados</span><strong id="multi-vp">—</strong></div><div class="metric"><span class="metric-label">FP sumados</span><strong id="multi-fp">—</strong></div><div class="metric"><span class="metric-label">FN sumados</span><strong id="multi-fn">—</strong></div><div class="metric"><span class="metric-label">F1 micro</span><strong id="multi-micro">—</strong></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Etiqueta</th><th>Soporte</th><th>Precisión</th><th>Recall</th><th>F1</th></tr></thead><tbody id="multi-tabla"></tbody></table></div>
+        <p class="metric-explain" id="multi-macro" aria-live="polite"></p>
+      </div>
+      <div class="section"><h2>¿Qué significa top-3?</h2><p>En una tarea multiclase, <strong>top-3</strong> cuenta un acierto si la etiqueta real aparece entre las tres categorías con mayor puntuación. No indica que las tres sugerencias sean correctas. En el proyecto de cláusulas contractuales se compara top-1 con top-3 para estudiar si una persona puede revisar varias opciones.</p></div>
+      <div class="section question quiz" data-answer="1" data-correct="Sí. Macro calcula la métrica por etiqueta y les da el mismo peso, incluso a las raras." data-wrong="Piensa si primero se suman todos los errores o si se calcula una métrica para cada etiqueta.">
+        <h3>Elige una lectura</h3><p>¿Qué hace el promedio macro de F1?</p><div class="quiz-options"><button type="button" class="quiz-option">Da mayor peso a la clase más frecuente.</button><button type="button" class="quiz-option">Promedia el F1 de cada etiqueta con igual peso.</button><button type="button" class="quiz-option">Mide la duración del entrenamiento.</button></div><div class="quiz-feedback" role="status" hidden></div>
+      </div><div class="lesson-footer" data-footer></div>
+    </section>
+
+    <section class="lesson" id="entrenar" data-title="Entrena un clasificador" data-short="Laboratorio de entrenamiento">
+      <header class="lesson-header"><p class="eyebrow">Práctica en el navegador</p><h1>Entrena tu primer clasificador</h1><p class="lead">Estos ejemplos en español son ficticios y están preparados para aprender. Entrenarás un modelo Bernoulli Naive Bayes real, pequeño y local, y verás sus decisiones sobre textos reservados.</p></header>
+      <div class="lab">
+        <div class="lab-header"><div class="lab-icon" aria-hidden="true">▶</div><div><h3>Entrenamiento con palabras</h3><p>El modelo aprende de ocho ejemplos y se evalúa con cuatro que no se usan para entrenar.</p></div></div>
+        <details><summary>Ver los ejemplos y sus etiquetas</summary><div class="table-wrap"><table><thead><tr><th>Conjunto</th><th>Texto de práctica</th><th>Etiqueta</th></tr></thead><tbody id="entrenamiento-datos"></tbody></table></div></details>
+        <div class="button-row"><button class="button primary" type="button" id="entrenar-boton">Entrenar el modelo</button><span class="status-text" id="entrenar-estado" role="status">Aún no se ha entrenado.</span></div>
+        <div id="entrenar-resultado" hidden>
+          <div class="metric-grid"><div class="metric"><span class="metric-label">Vocabulario aprendido</span><strong id="nb-vocabulario">—</strong><small>Palabras de entrenamiento</small></div><div class="metric"><span class="metric-label">Casos de prueba</span><strong id="nb-casos">—</strong><small>Ejemplos reservados</small></div><div class="metric"><span class="metric-label">Aciertos de prueba</span><strong id="nb-aciertos">—</strong><small>Con umbral 0,50</small></div><div class="metric"><span class="metric-label">F1 en prueba</span><strong id="nb-f1">—</strong><small>Clase «revisar»</small></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Texto reservado</th><th>Etiqueta real</th><th>Puntuación de revisar</th><th>Predicción</th></tr></thead><tbody id="nb-prueba"></tbody></table></div>
+          <div class="section"><h3>Ahora prueba tu frase</h3><label for="frase">Escribe una oración en español</label><textarea id="frase">la empresa puede cancelar la cuenta sin aviso</textarea><div class="button-row"><button class="button secondary small" type="button" id="predecir-boton">Clasificar oración</button><span class="status-text" id="prediccion-resultado" role="status"></span></div></div>
+        </div>
+      </div>
+      <div class="section"><h2>¿Qué acaba de calcular?</h2><p>El vocabulario contiene las palabras presentes en entrenamiento. Para cada clase, el modelo cuenta en cuántos textos aparece cada palabra. Con <strong>suavizado de Laplace</strong> suma 1 al conteo y 2 al número de textos de esa clase. Después combina la presencia y ausencia de las palabras con la frecuencia de cada clase y normaliza las puntuaciones.</p><div class="formula">P(palabra presente | clase) = (textos de la clase con palabra + 1) / (textos de la clase + 2)</div><p class="small muted">Este ejemplo implementa Bernoulli Naive Bayes con presencia o ausencia. El notebook de cláusulas usa MultinomialNB con conteos. Las puntuaciones se ajustan a este conjunto diminuto y no están calibradas para decisiones jurídicas.</p></div>
+      <div class="section callout warning"><strong>Cuatro casos de prueba son insuficientes para estimar rendimiento real.</strong> Estos ejemplos comparten muchas palabras con entrenamiento, por lo que la prueba es sencilla. El laboratorio muestra el procedimiento. Los notebooks utilizan conjuntos mucho mayores y reservan validación para elegir el modelo.</div>
+      <div class="section question quiz" data-answer="0" data-correct="Correcto. El modelo contó esas palabras en los ocho textos de entrenamiento." data-wrong="Recuerda que el vocabulario se construyó antes de examinar las cuatro frases reservadas.">
+        <h3>Comprueba el procedimiento</h3><p>¿De dónde procede el vocabulario de este clasificador?</p><div class="quiz-options"><button type="button" class="quiz-option">De las palabras de los ocho ejemplos de entrenamiento.</button><button type="button" class="quiz-option">De las palabras de los cuatro ejemplos de prueba.</button><button type="button" class="quiz-option">De cualquier palabra escrita después por el usuario.</button></div><div class="quiz-feedback" role="status" hidden></div>
+      </div><div class="lesson-footer" data-footer></div>
+    </section>
+
+    <section class="lesson" id="python" data-title="Python y sus bibliotecas" data-short="Python y bibliotecas">
+      <header class="lesson-header"><p class="eyebrow">Herramientas</p><h1>De la idea a un notebook</h1><p class="lead">Un notebook <code>.ipynb</code> combina texto, código y resultados. Se ejecuta por celdas, en orden, y conserva variables creadas en celdas anteriores.</p></header>
+      <div class="grid three"><article class="card mini"><h3>Python</h3><p>Lenguaje para expresar los pasos. Una lista como <code>textos = ["a", "b"]</code> contiene elementos y <code>textos[0]</code> accede al primero.</p></article><article class="card mini"><h3>NumPy</h3><p>Trabaja con arreglos numéricos. <code>shape</code> indica dimensiones, por ejemplo casos × características.</p></article><article class="card mini"><h3>pandas</h3><p>Organiza tablas en un <code>DataFrame</code>. Permite revisar columnas, contar valores y filtrar filas.</p></article><article class="card mini"><h3>datasets</h3><p>Descarga y carga datasets de Hugging Face con sus particiones y tipos de etiqueta.</p></article><article class="card mini"><h3>scikit-learn</h3><p>Ofrece transformadores, algoritmos, pipelines y métricas. <code>fit</code> aprende, <code>transform</code> representa y <code>predict</code> predice.</p></article><article class="card mini"><h3>Matplotlib y SciPy</h3><p>Matplotlib dibuja gráficos. SciPy permite trabajar con matrices dispersas, útiles cuando la mayoría de conteos de palabras son cero.</p></article></div>
+      <div class="section"><h2>Si Python es nuevo para ti</h2><p>Una variable guarda un valor con un nombre. Una lista conserva varios valores en orden y los índices empiezan en cero. Una función agrupa instrucciones para reutilizarlas. Los dos puntos y la sangría indican qué instrucciones pertenecen a un bloque.</p>
+        <div class="code-block"><button class="copy" type="button" data-copy="python-basico">Copiar</button><pre><code id="python-basico">textos = ["sin aviso", "con recibo"]  # lista con dos textos
+etiquetas = [1, 0]                   # una respuesta por texto
+
+def mostrar(texto):                  # define una función
+    return texto.upper()             # devuelve el texto en mayúsculas
+
+for texto in textos:                 # recorre los elementos
+    print(mostrar(texto))
+
+print(textos[0])                     # primer elemento: sin aviso
+print(len(etiquetas))                # cantidad de etiquetas: 2</code></pre></div>
+        <div class="table-wrap"><table><thead><tr><th>Cuando veas…</th><th>Léelo así</th></tr></thead><tbody><tr><td><code>import numpy as np</code></td><td>Carga NumPy y permite usar el nombre corto <code>np</code>.</td></tr><tr><td><code>datos["train"]</code></td><td>Obtiene la partición llamada <code>train</code> del conjunto.</td></tr><tr><td><code>[len(caso) for caso in casos]</code></td><td>Construye una lista con la longitud de cada caso.</td></tr><tr><td><code>matriz.shape</code></td><td>Consulta el tamaño de la matriz, normalmente filas × columnas.</td></tr><tr><td><code>modelo.predict(x_test)</code></td><td>Llama al método <code>predict</code> sobre los ejemplos de prueba.</td></tr></tbody></table></div>
+      </div>
+      <div class="section"><h2>Ejecuta los proyectos del repositorio</h2><p>Con Python 3.12 instalado, abre una terminal en la carpeta raíz del repositorio. Crea y activa un entorno virtual para mantener las dependencias del proyecto juntas.</p>
+        <div class="code-block"><button class="copy" type="button" data-copy="instalacion">Copiar</button><pre><code id="instalacion">python -m venv .venv
+# Linux o macOS
+source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m jupyterlab</code></pre></div>
+        <p class="small muted">En Windows ejecuta la línea de PowerShell en lugar de <code>source</code>. En JupyterLab abre el notebook deseado y usa <strong>Run → Run All Cells</strong>. La primera ejecución descarga datos de Hugging Face y necesita conexión. Si un comando falla, revisa que la terminal esté en la raíz y que el entorno esté activado.</p>
+      </div>
+      <div class="section"><h2>Un flujo completo y pequeño en Python</h2><p>Copia esta celda en un notebook. Usa ejemplos ficticios con dos clases, separa un 25 % para prueba, ajusta TF-IDF y regresión logística solo con entrenamiento y muestra métricas. La prueba es diminuta y sirve para aprender el procedimiento.</p>
+        <div class="code-block"><button class="copy" type="button" data-copy="codigo-python">Copiar</button><pre><code id="codigo-python">from sklearn.model_selection import train_test_split
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import classification_report, confusion_matrix
+
+textos = [
+    "la empresa puede cambiar el precio sin aviso",
+    "podemos suspender la cuenta sin previo aviso",
+    "el servicio puede cancelar unilateralmente el contrato",
+    "la plataforma limita su responsabilidad por cualquier daño",
+    "la empresa modificará condiciones cuando quiera",
+    "el proveedor puede eliminar contenido sin explicación",
+    "usted renuncia a reclamar ante los tribunales",
+    "el servicio puede finalizar la cuenta sin advertencia",
+    "el usuario puede consultar el historial de pagos",
+    "el contrato describe cómo contactar soporte",
+    "el servicio envía un recibo por cada compra",
+    "el usuario puede solicitar ayuda al equipo",
+    "la plataforma informa el horario de atención",
+    "el contrato explica cómo cambiar la contraseña",
+    "el usuario puede descargar sus datos personales",
+    "el servicio publica una guía de preguntas frecuentes",
+]
+# 1 = revisar; 0 = sin anotación en este ejemplo
+etiquetas = [1] * 8 + [0] * 8
+x_train, x_test, y_train, y_test = train_test_split(
+    textos, etiquetas, test_size=0.25,
+    random_state=42, stratify=etiquetas
+)
+modelo = make_pipeline(
+    TfidfVectorizer(),
+    LogisticRegression(max_iter=1000, random_state=42)
+)
+modelo.fit(x_train, y_train)
+pred = modelo.predict(x_test)
+print(confusion_matrix(y_test, pred, labels=[0, 1]))
+print(classification_report(y_test, pred, zero_division=0))
+print("Predicción nueva:", modelo.predict(["cancelar la cuenta sin aviso"])[0])</code></pre></div>
+        <p class="small muted"><code>random_state</code> reproduce la división. <code>stratify</code> conserva la proporción de clases. En un proyecto real se añade validación para elegir el modelo antes de medir prueba.</p>
+      </div>
+      <div class="section question quiz" data-answer="2" data-correct="Exacto. El pipeline aprende TF-IDF y el clasificador juntos al recibir solo los datos de entrenamiento." data-wrong="Busca el método que ajusta los dos pasos y fíjate en qué conjunto recibe.">
+        <h3>Lee el código</h3><p>¿Qué ocurre en <code>modelo.fit(x_train, y_train)</code>?</p><div class="quiz-options"><button type="button" class="quiz-option">Se calculan las métricas finales de prueba.</button><button type="button" class="quiz-option">Se descargan automáticamente los cinco datasets jurídicos.</button><button type="button" class="quiz-option">Se ajustan el vectorizador y el clasificador con entrenamiento.</button></div><div class="quiz-feedback" role="status" hidden></div>
+      </div><div class="lesson-footer" data-footer></div>
+    </section>
+
+    <section class="lesson" id="interpretar" data-title="Interpretar con criterio" data-short="Interpretar resultados">
+      <header class="lesson-header"><p class="eyebrow">Más allá de una cifra</p><h1>¿Qué puedes concluir?</h1><p class="lead">Un resultado es más fácil de interpretar cuando conoces la referencia, el conjunto evaluado, el soporte y los errores.</p></header>
+      <div class="details-group">
+        <details open><summary>Compara con una referencia sencilla</summary><div><p>Una <strong>baseline</strong> puede predecir la clase mayoritaria o los temas más frecuentes. Si un modelo apenas supera esa referencia, revisa el objetivo, las etiquetas y la representación.</p></div></details>
+        <details><summary>Revisa errores, no solo promedios</summary><div><p>Lee ejemplos de falsos positivos y falsos negativos. Pregúntate si faltó contexto, si hay categorías parecidas, si el documento tiene otro significado o si la anotación necesita revisión.</p></div></details>
+        <details><summary>Busca diferencias entre grupos</summary><div><p>El rendimiento puede cambiar por fecha, materia, longitud del texto, idioma o procedencia. Informa siempre el número de ejemplos que sostiene cada comparación.</p></div></details>
+        <details><summary>Entiende sobreajuste y generalización</summary><div><p>Si el modelo aprende detalles específicos de entrenamiento y pierde calidad en datos nuevos, puede estar sobreajustado. La regularización, más datos representativos y una evaluación bien separada ayudan a estudiarlo.</p></div></details>
+        <details><summary>Reconoce el cambio de distribución</summary><div><p>Las leyes, los contratos y el lenguaje cambian. Una prueba de una época o jurisdicción describe ese conjunto. Para usar el sistema en otro contexto hay que evaluarlo con datos de ese contexto.</p></div></details>
+      </div>
+      <div class="section callout warning"><strong>En el ámbito jurídico importa el contexto.</strong> Los textos de derechos humanos de este repositorio proceden de sentencias ya publicadas. El experimento analiza patrones retrospectivos sobre hechos redactados durante el proceso judicial. Una sugerencia debe interpretarse con el documento y una revisión humana.</div>
+      <div class="section"><h2>Preguntas para presentar un resultado</h2><div class="grid two"><div class="card"><h3>Sobre los datos</h3><p>¿Qué representa cada fila? ¿De dónde vienen las etiquetas? ¿Hay documentos repetidos, clases raras o información que revele la respuesta?</p></div><div class="card"><h3>Sobre la evaluación</h3><p>¿Se fijaron las decisiones antes de prueba? ¿Qué errores importan? ¿Cuál fue el soporte? ¿A qué periodo, idioma y fuente se aplica el resultado?</p></div></div></div>
+      <div class="section question quiz" data-answer="1" data-correct="Correcto. El soporte de cinco casos implica que cada acierto adicional cambia mucho el resultado de esa clase." data-wrong="Compara cuánto cambia una proporción si aciertas un caso adicional de cinco frente a uno de mil.">
+        <h3>Piensa en la evidencia</h3><p>Una etiqueta tiene cinco casos de prueba. ¿Qué interpretación es más cuidadosa?</p><div class="quiz-options"><button type="button" class="quiz-option">Su F1 garantiza el mismo resultado en cualquier tribunal.</button><button type="button" class="quiz-option">Su F1 debe leerse junto con ese soporte pequeño.</button><button type="button" class="quiz-option">El soporte no afecta a la interpretación.</button></div><div class="quiz-feedback" role="status" hidden></div>
+      </div><div class="lesson-footer" data-footer></div>
+    </section>
+
+    <section class="lesson" id="proyectos" data-title="Conecta con los proyectos" data-short="Los cinco proyectos">
+      <header class="lesson-header"><p class="eyebrow">Aplicar lo aprendido</p><h1>Los cinco proyectos jurídicos</h1><p class="lead">Cada notebook utiliza textos reales y sigue el ciclo que acabas de estudiar. Los enlaces señalan archivos del repositorio descargado. Para ejecutarlos, abre la misma ruta desde JupyterLab.</p></header>
+      <div class="grid two">
+        <article class="project-card"><span class="pill good">Binaria · inglés</span><h3>Cláusulas para revisión</h3><p><strong>Entrada.</strong> Oraciones de términos de servicio. <strong>Objetivo.</strong> Detectar si existe una anotación. <strong>Observa.</strong> La curva precisión–exhaustividad, el cupo de revisión y las falsas alertas.</p><a href="../01-deteccion-clausulas/clausulas_para_revision.ipynb">Abrir notebook de cláusulas</a></article>
+        <article class="project-card"><span class="pill">Multiclase · inglés</span><h3>Materia de sentencias</h3><p><strong>Entrada.</strong> Opiniones de la Corte Suprema de EE. UU. <strong>Objetivo.</strong> Una de 14 materias. <strong>Observa.</strong> El F1 macro, las confusiones y los ocho casos históricos de acción privada en prueba.</p><a href="../02-clasificacion-sentencias/materias_de_sentencias.ipynb">Abrir notebook de sentencias</a></article>
+        <article class="project-card"><span class="pill">Multiclase · inglés</span><h3>Tipos de cláusulas</h3><p><strong>Entrada.</strong> Párrafos de contratos. <strong>Objetivo.</strong> Una de 100 categorías. <strong>Observa.</strong> TF-IDF de palabras y caracteres, F1 por clase y exactitud top-3.</p><a href="../03-clasificacion-clausulas/clausulas_contractuales.ipynb">Abrir notebook de tipos contractuales</a></article>
+        <article class="project-card"><span class="pill good">Multietiqueta · español</span><h3>Legislación europea</h3><p><strong>Entrada.</strong> Normas de MultiEURLEX. <strong>Objetivo.</strong> Uno o varios de 21 dominios EuroVoc. <strong>Observa.</strong> F1 micro y macro, soporte, umbrales y años CELEX.</p><a href="../04-etiquetado-legislacion-europea/legislacion_europea.ipynb">Abrir notebook de legislación</a></article>
+        <article class="project-card"><span class="pill good">Multietiqueta · inglés</span><h3>Hechos y derechos humanos</h3><p><strong>Entrada.</strong> Párrafos de hechos en sentencias publicadas. <strong>Objetivo.</strong> Artículos declarados vulnerados entre diez etiquetas. <strong>Observa.</strong> Comparación por párrafos, etiquetas raras y posibles pistas explícitas.</p><a href="../05-derechos-humanos/hechos_derechos_humanos.ipynb">Abrir notebook de derechos humanos</a></article>
+        <article class="project-card"><span class="pill">Tu método</span><h3>Una pregunta para cada notebook</h3><p>Antes de ejecutar una celda, anticipa su salida. Después explica cómo cambia tu respuesta con la tabla o el gráfico. Consulta el glosario cuando aparezca un término nuevo.</p><button type="button" class="button secondary small" data-go="glosario">Consultar glosario</button></article>
+      </div>
+      <div class="section callout"><strong>Una ruta de lectura.</strong> Empieza por cláusulas para revisión, continúa con tipos de cláusulas y sentencias, y termina con las dos tareas multietiqueta. Cada proyecto se puede estudiar de forma independiente.</div>
+      <div class="lesson-footer" data-footer></div>
+    </section>
+
+    <section class="lesson" id="glosario" data-title="Glosario" data-short="Glosario consultable">
+      <header class="lesson-header"><p class="eyebrow">Para consultar cuando lo necesites</p><h1>Glosario de clasificación</h1><p class="lead">Busca una palabra o parte de su definición. Cada término se explica en el contexto de estos proyectos.</p></header>
+      <div class="lab"><label for="buscar-termino">Buscar en el glosario</label><input type="search" id="buscar-termino" class="glossary-search" placeholder="Por ejemplo: F1, fuga, TF-IDF…" autocomplete="off"><p class="small muted" id="glosario-conteo" role="status"></p><dl class="glossary-list" id="glosario-lista"></dl></div>
+      <div class="section"><h2>Fuentes para profundizar</h2><p>Estas referencias documentan las herramientas y conjuntos que utilizan los notebooks.</p><ul><li>Conceptos y métricas de clasificación en la guía oficial de scikit-learn. <a href="https://scikit-learn.org/stable/modules/model_evaluation.html" target="_blank" rel="noopener noreferrer">Evaluación de modelos</a></li><li>Representación de texto mediante conteos y TF-IDF. <a href="https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction" target="_blank" rel="noopener noreferrer">Extracción de características de texto</a></li><li>Carga de datasets y particiones. <a href="https://huggingface.co/docs/datasets/loading" target="_blank" rel="noopener noreferrer">Documentación de Hugging Face Datasets</a></li><li>Diseño y alcance de los conjuntos jurídicos. <a href="https://aclanthology.org/2022.acl-long.297/" target="_blank" rel="noopener noreferrer">Artículo de LexGLUE</a> · <a href="https://aclanthology.org/2021.emnlp-main.559/" target="_blank" rel="noopener noreferrer">Artículo de MultiEURLEX</a></li></ul></div>
+      <div class="lesson-footer" data-footer></div>
+    </section>
+
+    <section class="lesson" id="autoevaluacion" data-title="Comprueba lo aprendido" data-short="Autoevaluación final">
+      <header class="lesson-header"><p class="eyebrow">Practica a tu ritmo</p><h1>¿Qué puedes explicar ahora?</h1><p class="lead">Responde las preguntas y comprueba tus razonamientos. Al corregir verás una explicación para cada respuesta. Puedes cambiar tus opciones y volver a intentar.</p></header>
+      <form class="final-quiz" id="evaluacion">
+        <div id="evaluacion-preguntas"></div>
+        <div class="button-row"><button class="button primary" type="submit">Corregir respuestas</button><button class="button secondary" type="reset">Limpiar respuestas</button></div>
+        <div class="callout" id="evaluacion-resultado" role="status" hidden></div>
+      </form>
+      <div class="section"><h2>Qué hacer con tus respuestas</h2><p>Vuelve a la lección asociada a cada error y prueba de nuevo los controles. Después abre el proyecto que más te interese y explica en voz alta qué representan X, y, la partición de prueba y la métrica que estás leyendo.</p><button class="button secondary" type="button" data-go="proyectos">Ir a los proyectos</button></div>
+      <div class="lesson-footer" data-footer></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
