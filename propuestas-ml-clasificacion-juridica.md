@@ -5,8 +5,8 @@
 | [Detección de cláusulas para revisión](01-deteccion-clausulas/clausulas_para_revision.ipynb) | Binaria | Inglés | Inicial |
 | [Clasificación temática de sentencias](02-clasificacion-sentencias/materias_de_sentencias.ipynb) | Multiclase, 14 categorías | Inglés | Intermedia |
 | [Clasificación de cláusulas contractuales](03-clasificacion-clausulas/clausulas_contractuales.ipynb) | Multiclase, 100 categorías | Inglés | Intermedia |
-| Etiquetado de legislación europea | Multietiqueta | Español | Intermedia |
-| Clasificación de hechos en casos de derechos humanos | Multietiqueta | Inglés | Avanzada |
+| [Etiquetado de legislación europea](04-etiquetado-legislacion-europea/legislacion_europea.ipynb) | Multietiqueta | Español | Intermedia |
+| [Clasificación de hechos en casos de derechos humanos](05-derechos-humanos/hechos_derechos_humanos.ipynb) | Multietiqueta | Inglés | Avanzada |
 
 ## 1. Detectar cláusulas que merecen revisión
 
@@ -39,9 +39,9 @@
 
 **Pregunta de investigación.** ¿Qué temas de EuroVoc resultan más difíciles de recuperar cuando el modelo se evalúa en normas publicadas después de las de entrenamiento?
 
-- **Datos y etiquetas.** MultiEURLEX en español, disponible en la colección `jfrenz/legalglue`. La ficha publica 52.785 ejemplos de entrenamiento, 5.000 de validación y 5.000 de prueba para español. Cada documento tiene uno o más conceptos EuroVoc y se identifica por `celex_id`. [LegalGLUE en Hugging Face](https://huggingface.co/datasets/jfrenz/legalglue)
+- **Datos y etiquetas.** MultiEURLEX en español, disponible en la colección `jfrenz/legalglue`. La ficha publica 52.785 ejemplos de entrenamiento, 5.000 de validación y 5.000 de prueba para español. Cada documento se identifica por `celex_id`. El cuaderno utiliza los 21 dominios del primer nivel de EuroVoc. [LegalGLUE en Hugging Face](https://huggingface.co/datasets/jfrenz/legalglue)
 - **Experimento.** Empezar con TF-IDF y regresión logística uno contra el resto. Comparar con SVM lineal uno contra el resto. Usar la partición publicada, confirmar su orden temporal si se dispone de fechas y comprobar que ningún `celex_id` cruce particiones. Ajustar los umbrales en validación.
-- **Evaluación.** Reportar F1 micro y macro, con métricas por concepto y por frecuencia de etiqueta. Si hay fechas verificables, comparar resultados por periodo.
+- **Evaluación.** Reportar F1 micro y macro, con métricas por dominio y por frecuencia de etiqueta. El cuaderno compara años obtenidos de CELEX y explica su diferencia respecto de la fecha de publicación.
 - **Entregable.** Buscador de normas por etiquetas predichas y análisis de errores en conceptos poco frecuentes.
 
 ## 5. Clasificar hechos en casos de derechos humanos
@@ -49,7 +49,7 @@
 **Pregunta de investigación.** ¿Qué artículos del Convenio Europeo de Derechos Humanos se pueden identificar con mayor fiabilidad a partir de la sección de hechos?
 
 - **Datos y etiquetas.** LexGLUE, configuración `ecthr_a`. Contiene 11.000 casos. La entrada es una lista de párrafos de hechos y la salida contiene los artículos cuya vulneración declaró el tribunal dentro del conjunto de diez artículos evaluados. Una lista vacía indica ausencia de etiquetas positivas en ese conjunto. [ECtHR A en Hugging Face](https://huggingface.co/datasets/coastalcph/lex_glue/viewer/ecthr_a)
-- **Experimento.** Comparar regresión logística uno contra el resto sobre TF-IDF de todos los párrafos con una variante que puntúe párrafos por separado y agregue la puntuación máxima por artículo. Revisar menciones explícitas de artículos o resultados que puedan inflar las métricas.
+- **Experimento.** Comparar una regresión logística uno contra el resto sobre TF-IDF de todos los párrafos con una variante que usa el mismo modelo para puntuar párrafos por separado y agrega la puntuación máxima por artículo. Examinar errores y ejemplos de hechos.
 - **Evaluación.** Usar F1 micro y macro, precisión y exhaustividad por artículo, y revisar los falsos positivos en casos con etiqueta vacía. Elegir los umbrales en validación.
 - **Entregable.** Notebook de análisis retrospectivo con ejemplos de hechos anotados y errores. La evaluación se refiere a hechos redactados en sentencias publicadas.
 

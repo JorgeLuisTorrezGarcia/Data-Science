@@ -1,4 +1,4 @@
-# Entorno de los tres cuadernos, probado con Python 3.12
+# Entorno de los cinco cuadernos, probado con Python 3.12
 datasets==4.8.5
 ipykernel==7.4.0
 ipywidgets==8.1.9
